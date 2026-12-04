@@ -1,0 +1,6 @@
+// Runs before the page paints: the theme chosen on any *.xosting.net site (cookie), dark otherwise.
+(function () {
+  var m = document.cookie.match(/(?:^|;\s*)xosting-theme=(light|dark)/);
+  var theme = m ? m[1] : "dark";
+  document.documentElement.setAttribute("data-theme", theme);
+})();
