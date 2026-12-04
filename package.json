@@ -1,0 +1,12 @@
+{
+  "name": "xosting-docs",
+  "private": true,
+  "description": "docs.xosting.net: customer guides, built into static HTML",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "dependencies": {
+    "marked": "18.4.0"
+  }
+}
