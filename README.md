@@ -88,4 +88,4 @@ Last run (2026-12-04):
 |---|---|
 | Desktop, dark and light | 48 + 48 pages clean |
 | Phone, dark and light | 19 + 19 pages clean |
-| Functional checks | 17/17 |
+| Functional checks | 18/18 |

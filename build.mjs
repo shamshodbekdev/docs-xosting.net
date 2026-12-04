@@ -198,14 +198,14 @@ function sidebar(current) {
 function layout({ title, description, url, body, current = null, toc = "", noindex = false }) {
   const full = title ? `${title} — xosting.net qo'llanmalari` : "xosting.net qo'llanmalari — hosting bo'yicha yordam markazi";
   return `<!DOCTYPE html>
-<html lang="uz" data-theme="dark">
+<html lang="uz" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(full)}</title>
 <meta name="description" content="${esc(description)}">
 ${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${SITE}${url}">`}
-<meta name="theme-color" content="#080b12">
+<meta name="theme-color" content="#f7f7f8">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="xosting.net qo'llanmalari">
 <meta property="og:title" content="${esc(title || "xosting.net qo'llanmalari")}">

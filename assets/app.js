@@ -6,14 +6,18 @@
   var root = doc.documentElement;
 
   // ---------------------------------------------------------------- theme
+  function paintTheme(theme) {
+    root.setAttribute("data-theme", theme);
+    var meta = doc.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", theme === "light" ? "#f7f7f8" : "#080b12");
+  }
+  /** Only an explicit choice is saved: the default (light) never overrides the other sites. */
   function setTheme(next) {
-    root.setAttribute("data-theme", next);
+    paintTheme(next);
     var shared = /(^|\.)xosting\.net$/.test(location.hostname) ? "; domain=.xosting.net" : "";
     doc.cookie = "xosting-theme=" + next + "; path=/; max-age=31536000; samesite=lax" + shared + (location.protocol === "https:" ? "; secure" : "");
-    var meta = doc.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute("content", next === "light" ? "#f7f7f8" : "#080b12");
   }
-  if (root.getAttribute("data-theme") === "light") setTheme("light");
+  paintTheme(root.getAttribute("data-theme") === "dark" ? "dark" : "light");
   doc.querySelectorAll("[data-theme-toggle]").forEach(function (b) {
     var sync = function () {
       var light = root.getAttribute("data-theme") === "light";

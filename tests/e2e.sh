@@ -142,6 +142,17 @@ async function step(name, fn) { try { await fn(); } catch (e) { check(name, fals
       check('?q= link opens search with results', /Django/.test(t), t);
     });
 
+    await step('a first visit is light and writes no theme cookie', async () => {
+      const fresh = await b.newContext({ viewport: { width: 1440, height: 900 } });
+      const fp = await fresh.newPage();
+      await fp.goto(SITE + '/python/django/', { waitUntil: 'networkidle' });
+      const theme = await fp.evaluate(() => document.documentElement.dataset.theme);
+      const bg = await fp.evaluate(() => getComputedStyle(document.body).backgroundColor);
+      const cookie = (await fresh.cookies()).find((c) => c.name === 'xosting-theme');
+      await fresh.close();
+      check('a first visit is light and writes no theme cookie', theme === 'light' && bg === 'rgb(247, 247, 248)' && !cookie, `${theme} ${bg} cookie=${cookie && cookie.value}`);
+    });
+
     await step('theme switch is kept after reload and shared with other sites', async () => {
       await p.goto(SITE + '/python/flask/', { waitUntil: 'networkidle' });
       const before = await p.evaluate(() => document.documentElement.dataset.theme);
