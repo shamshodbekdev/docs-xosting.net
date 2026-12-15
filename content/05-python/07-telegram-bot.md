@@ -105,4 +105,4 @@ Polling hostingda yaxshi ishlaydi. Webhook kerak bo'lsa, botingizni [Flask](/pyt
 
 ## Resurslar
 
-Bot tarifingizning CPU va xotira cheklovlari ichida ishlaydi. Oddiy bot uchun **Start** tarifi yetarli. Ko'p foydalanuvchili yoki og'ir hisob-kitob qiladigan botlar uchun Business yoki undan yuqori tarifni tanlang.
+Bot tarifingizning CPU va xotira cheklovlari ichida ishlaydi. Oddiy bot uchun **Nano** yoki **Mini** tarifi yetarli. Ko'p foydalanuvchili yoki og'ir hisob-kitob qiladigan botlar uchun **Standard** yoki undan yuqori tarifni tanlang.

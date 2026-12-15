@@ -63,20 +63,20 @@ const hosting = plans.filter((p) => p.service_type === "hosting").sort((a, b) =>
 if (hosting.length < 4 || !tlds.length) throw new Error("billing API returned no plans or zones");
 
 const unlimited = (v, unit = "") => (v === null || v === undefined ? "Cheksiz" : `${fmt(v)}${unit}`);
+const ramText = (mb) => (mb >= 1024 ? `${String(mb / 1024).replace(".", ",")} GB` : `${mb} MB`);
+// one row per plan: ten plans read better down the page than across it (phones)
 const PLANS_TABLE = `
-| | ${hosting.map((p) => `**${p.name}**`).join(" | ")} |
-|---|${hosting.map(() => "---").join("|")}|
-| Oylik narx | ${hosting.map((p) => `${fmt(p.price)} so'm`).join(" | ")} |
-| Yillik narx (20% chegirma) | ${hosting.map((p) => `${fmt(p.annual_price)} so'm`).join(" | ")} |
-| NVMe disk | ${hosting.map((p) => `${p.features.disk_gb} GB`).join(" | ")} |
-| Saytlar | ${hosting.map((p) => unlimited(p.features.sites)).join(" | ")} |
-| Pochta qutilari | ${hosting.map((p) => unlimited(p.features.mailboxes)).join(" | ")} |
-| MySQL bazalar | ${hosting.map((p) => unlimited(p.features.databases)).join(" | ")} |
-| CPU | ${hosting.map((p) => `${p.features.cpu_percent}%`).join(" | ")} |
-| Operativ xotira | ${hosting.map((p) => (p.features.ram_mb >= 1024 ? `${String(p.features.ram_mb / 1024).replace(".", ",")} GB` : `${p.features.ram_mb} MB`)).join(" | ")} |
-| Fayllar soni (inode) | ${hosting.map((p) => fmt(p.features.inodes)).join(" | ")} |
-| Kunlik zaxira nusxa | ${hosting.map((p) => (p.features.backup ? "Bor" : "—")).join(" | ")} |
-| Trafik | ${hosting.map(() => "Cheksiz").join(" | ")} |
+| Tarif | Oyiga | Yillik to'lovda oyiga | Disk | Saytlar | Pochta | Bazalar | CPU · RAM | Zaxira |
+|---|---|---|---|---|---|---|---|---|
+${hosting
+  .map((p) => {
+    const f = p.features;
+    const yearly = p.annual_price ? `${fmt(Number(p.annual_price) / 12)} so'm` : "—";
+    return `| **${p.name}**${p.is_popular ? " ⭐" : ""} | ${fmt(p.price)} so'm | ${yearly} | ${f.disk_gb} GB | ${unlimited(f.sites)} | ${unlimited(f.mailboxes)} | ${unlimited(f.databases)} | ${f.cpu_percent}% · ${ramText(f.ram_mb)} | ${f.backup ? "Kunlik" : "—"} |`;
+  })
+  .join("\n")}
+
+Barcha tariflarda trafik cheksiz. Fayllar soni (inode) chegarasi: ${hosting.map((p) => `${p.name} — ${fmt(p.features.inodes)}`).join(", ")}. Yillik to'lovda 20% chegirma.
 `;
 const TLDS_TABLE = `
 | Zona | 1 yil uchun narx |
@@ -164,6 +164,7 @@ for (const p of pages) {
 
 // ------------------------------------------------------------------ layout
 const ICONS = {
+  phone: '<rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/>',
   rocket: '<path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/>',
   wallet: '<path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/>',
   globe: '<circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/>',

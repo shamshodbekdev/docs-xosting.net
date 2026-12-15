@@ -19,7 +19,7 @@ Farq to'langan davrning qolgan kunlariga mutanosib hisoblanadi:
 summa = (yangi tarif narxi − joriy tarif narxi) × qolgan kunlar / davrdagi kunlar
 ```
 
-Masalan, oylik **Start** (12 000 so'm) dan **Business** (29 000 so'm) ga 31 kunlik oyning 16 kuni qolganda o'tsangiz: (29 000 − 12 000) × 16 / 31 ≈ 8 774 so'm.
+Masalan, oylik **Start** (12 000 so'm) dan **Standard** (20 000 so'm) ga 31 kunlik oyning 16 kuni qolganda o'tsangiz: (20 000 − 12 000) × 16 / 31 ≈ 4 129 so'm.
 
 ## Tarifni oshirish
 

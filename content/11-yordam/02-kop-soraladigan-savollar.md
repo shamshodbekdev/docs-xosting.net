@@ -8,13 +8,13 @@ description: Hosting, to'lov, domen, Python va texnik savollarga qisqa javoblar.
 To'lovdan keyin bir necha daqiqada avtomatik: [Tarif tanlash va buyurtma](/boshlash/tarif-va-buyurtma/).
 
 ### Bepul sinov muddati bormi?
-Yo'q, lekin eng arzon **Start** tarifi oyiga 12 000 so'm va tarifni istalgan vaqtda o'zgartirish mumkin.
+Ha. Birinchi hosting buyurtmangizni **24 soat bepul** sinab ko'rishingiz mumkin, karta kerak emas (elektron pochtangiz tasdiqlangan bo'lishi kerak). Sinovdan keyin ham eng arzon **Nano** tarifi oyiga atigi 5 000 so'm, tarifni esa istalgan vaqtda o'zgartirish mumkin.
 
 ### Serverlar qayerda?
 Niderlandiyadagi (Amsterdam) data-markazda.
 
 ### Bitta hostingda nechta sayt bo'ladi?
-Tarifga bog'liq: Start — 3, Business — 10, Premium — 30, Ultimate — cheksiz.
+Tarifga bog'liq: Nano — 1, Mini — 2, Start — 3, Plus — 5, Standard — 8, Smart — 12, Expert — 20, Max — 35, Mega — 60, Ultra — cheksiz. To'liq jadval: [tariflar](/boshlash/tarif-va-buyurtma/#tariflar).
 
 ## To'lov
 

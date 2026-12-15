@@ -58,7 +58,7 @@ tail -n 50 ~/.pm2/logs/misol.uz-error.log
 
 ## Next.js, Nuxt va boshqalar
 
-Build'ni terminalda bajaring (`npm run build`), so'ng `server.js` da framework'ning production serverini `SOCKET` yoki `PORT` ga ulang. Build ko'p xotira talab qiladi: Start tarifida xotira yetmasa, build'ni kompyuteringizda qilib, natijani yuklang.
+Build'ni terminalda bajaring (`npm run build`), so'ng `server.js` da framework'ning production serverini `SOCKET` yoki `PORT` ga ulang. Build ko'p xotira talab qiladi: Nano, Mini yoki Start tarifida xotira yetmasa, build'ni kompyuteringizda qilib, natijani yuklang.
 
 :::tip Telegram bot (Node.js)
 grammY yoki Telegraf botini ham shu tarzda ishga tushirasiz: **Path to server** ga bot faylini (`bot.js`) yozing. Tokenni `.env` fayliga qo'ying — [Python botdagi kabi](/python/telegram-bot/#3-tokenni-env-fayliga-yozing).

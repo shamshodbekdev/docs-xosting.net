@@ -11,7 +11,7 @@ Cron skriptni belgilangan vaqtda o'zi ishga tushiradi: zaxira nusxa olish, hisob
 3. Jadvalni tanlang (har kuni, har soat va h.k.) yoki qo'lda kiriting.
 4. Saqlang.
 
-Vazifalar soni tarifga bog'liq: **Start** — 5, **Business** — 15, **Premium** — 50, **Ultimate** — cheklanmagan.
+Vazifalar soni tarifga bog'liq: **Nano** — 2, **Mini** — 3, **Start** — 5, **Plus** — 10, **Standard** — 12, **Smart** — 20, **Expert** — 30, **Max** — 50, **Mega** — 75, **Ultra** — cheklanmagan.
 
 ## Buyruq misollari
 

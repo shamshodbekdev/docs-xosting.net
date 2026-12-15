@@ -4,7 +4,7 @@ description: Avtomatik zaxira nusxalar, fayl yoki bazani tiklash va o'z nusxangi
 ---
 ## Avtomatik nusxalar
 
-**Business**, **Premium** va **Ultimate** tariflarida hisobingizning kunlik zaxira nusxasi olinadi: sayt fayllari, ma'lumotlar bazalari va pochta. Oxirgi **7 kunlik** nusxa saqlanadi.
+**Plus** va undan yuqori tariflarda (Plus, Standard, Smart, Expert, Max, Mega, Ultra) hisobingizning kunlik zaxira nusxasi olinadi: sayt fayllari, ma'lumotlar bazalari va pochta. Oxirgi **7 kunlik** nusxa saqlanadi.
 
 ## Tiklash
 
