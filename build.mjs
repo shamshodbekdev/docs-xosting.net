@@ -59,7 +59,11 @@ async function getJson(url) {
   return res.json();
 }
 const [plans, tlds] = await Promise.all([getJson(`${API}/api/v1/billing/plans`), getJson(`${API}/api/v1/domains/tlds`)]);
-const hosting = plans.filter((p) => p.service_type === "hosting").sort((a, b) => Number(a.price) - Number(b.price));
+const byPrice = (a, b) => Number(a.price) - Number(b.price);
+const isReseller = (p) => p.code.startsWith("reseller-");
+const hosting = plans.filter((p) => p.service_type === "hosting" && !isReseller(p)).sort(byPrice);
+const resellers = plans.filter((p) => p.service_type === "hosting" && isReseller(p)).sort(byPrice);
+if (!resellers.length) throw new Error("billing API returned no reseller plans");
 if (hosting.length < 4 || !tlds.length) throw new Error("billing API returned no plans or zones");
 
 const unlimited = (v, unit = "") => (v === null || v === undefined ? "Cheksiz" : `${fmt(v)}${unit}`);
@@ -77,6 +81,18 @@ ${hosting
   .join("\n")}
 
 Barcha tariflarda trafik cheksiz. Fayllar soni (inode) chegarasi: ${hosting.map((p) => `${p.name} — ${fmt(p.features.inodes)}`).join(", ")}. Yillik to'lovda 20% chegirma.
+`;
+// reseller plans (billing: reseller-*): totals for all clients, CPU and RAM per client
+const RESELLERS_TABLE = `
+| Tarif | Oyiga | Yillik to'lovda oyiga | Mijozlar | Disk (jami) | Saytlar | Pochta | Bazalar | Har bir mijozga |
+|---|---|---|---|---|---|---|---|---|
+${resellers
+  .map((p) => {
+    const f = p.features;
+    const yearly = p.annual_price ? `${fmt(Number(p.annual_price) / 12)} so'm` : "—";
+    return `| **${p.name}**${p.is_popular ? " ⭐" : ""} | ${fmt(p.price)} so'm | ${yearly} | ${f.clients} | ${f.disk_gb} GB | ${unlimited(f.sites)} | ${unlimited(f.mailboxes)} | ${unlimited(f.databases)} | ${f.cpu_percent}% CPU · ${ramText(f.ram_mb)} |`;
+  })
+  .join("\n")}
 `;
 const TLDS_TABLE = `
 | Zona | 1 yil uchun narx |
@@ -127,7 +143,7 @@ function renderMarkdown(src, file) {
     const body = marked.parse(inner);
     return `<aside class="callout callout-${kind}" role="note"><p class="callout-title">${esc(title || KINDS[kind])}</p>${body}</aside>\n`;
   });
-  const filled = withCallouts.replace(/\{\{plans\}\}/g, PLANS_TABLE).replace(/\{\{tlds\}\}/g, TLDS_TABLE);
+  const filled = withCallouts.replace(/\{\{plans\}\}/g, PLANS_TABLE).replace(/\{\{resellers\}\}/g, RESELLERS_TABLE).replace(/\{\{tlds\}\}/g, TLDS_TABLE);
   if (/\{\{\w+\}\}/.test(filled)) throw new Error(`${file}: unknown placeholder ${filled.match(/\{\{\w+\}\}/)[0]}`);
   return { html: marked.parse(filled), headings };
 }
