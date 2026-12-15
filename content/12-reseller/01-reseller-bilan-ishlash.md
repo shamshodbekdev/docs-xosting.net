@@ -1,6 +1,6 @@
 ---
 title: Reseller bilan ishlash
-description: Reseller tariflari, mijoz hisobini ochish, limitlar va mijozlarni boshqarish.
+description: Reseller tariflari, mijoz hisobini ochish, limitlar, mijozlarni boshqarish va o'z brendingizdagi panel.
 ---
 Reseller — o'z mijozlaringizga hosting sotish uchun xizmat. Server, xavfsizlik, SSL va texnik ishlar bizda bo'ladi. Mijozlarni topish, narx belgilash va to'lov olish esa siz tomonda. Veb-studiya, frilanser va IT-kompaniyalar uchun qulay: mijoz saytini yasab berasiz va uni o'zingizning hostingingizga joylaysiz.
 
@@ -53,9 +53,28 @@ Panelning **Foydalanuvchilar** bo'limida mijozni tanlab quyidagilarni qila olasi
 Reseller obunangiz to'xtatilsa (to'lov o'z vaqtida qilinmasa), barcha mijozlaringiz ham to'xtaydi. Obuna bekor qilinib muddati tugasa, mijozlar hisoblari ma'lumotlari bilan birga o'chiriladi. Shu sababli to'lovni vaqtida qiling: muddat yaqinlashganda email va Telegram orqali eslatma keladi.
 :::
 
+## O'z brendingizdagi panel
+
+Mijozlaringiz panelga o'z domeningiz orqali, sizning logongiz va rangingiz bilan kiradi, masalan `https://panel.studio.uz:1500`. Kirish sahifasida xosting.net va ispmanager nomlari chiqmaydi.
+
+1. **Xizmatlarim** bo'limidagi reseller kartasida **Brend paneli** tugmasini bosing.
+2. **Panel manzili** ga o'zingizning subdomeningizni yozing, masalan `panel.studio.uz`.
+3. **Kompaniya nomi** ni kiriting. U panel sarlavhasida va pastki qismida "Studio Hosting © 2026" ko'rinishida chiqadi.
+4. Xohlasangiz, saytingiz manzili va asosiy rangni ham belgilang, so'ng **Panelni yaratish** tugmasini bosing.
+5. Domeningizning DNS boshqaruvida A yozuvini qo'shing. Yozuv nomi `panel.studio.uz`, qiymati esa oynada ko'rsatilgan server IP manzili bo'ladi.
+6. Logoni yuklang: PNG yoki JPEG, 256 KB gacha. Eni balandligidan kengroq logo yaxshi ko'rinadi (masalan 320×72). Logo bo'lmasa, uning o'rnida kompaniya nomi yoziladi.
+
+DNS yangilangach (odatda 5–30 daqiqa) server o'zi bepul SSL sertifikat oladi va panelni sozlaydi. Holat oynada ko'rinib turadi: **Domen hali serverga ulanmagan** → **Sozlanmoqda** → **Panel tayyor**. Tayyor bo'lgach, manzilni mijozlaringizga bering. Ular o'z login va parollari bilan kiradi.
+
+:::tip
+Panel uchun alohida subdomen ishlating (`panel.`, `cp.`, `host.`). Saytingiz turgan asosiy domenni (`studio.uz`) panelga berib bo'lmaydi. `xosting.net` manzillari ham qabul qilinmaydi.
+:::
+
+Nom, rang yoki logoni istalgan vaqtda o'zgartirish mumkin: o'zgarish bir necha daqiqada panelda ko'rinadi. **Brend panelini o'chirish** manzil, logo va sertifikatni olib tashlaydi. Shundan keyin mijozlaringiz `isp.xosting.net` orqali kirishda davom etadi.
+
 ## Ko'p so'raladigan savollar
 
-**Mijozlarim xosting.net nomini ko'radimi?** Mijoz panelga `isp.xosting.net` manzili orqali kiradi. Saytlar esa mijozning o'z domenida ishlaydi.
+**Mijozlarim xosting.net nomini ko'radimi?** [O'z brendingizdagi panelni](#oz-brendingizdagi-panel) sozlasangiz, ko'rmaydi: mijoz panelga sizning domeningiz orqali, sizning logongiz bilan kiradi. Sozlanmagan bo'lsa, panel `isp.xosting.net` manzilida ochiladi. Saytlar har ikki holatda ham mijozning o'z domenida ishlaydi.
 
 **Mijozlarimga yordamni kim beradi?** Mijoz bilan ishlash sizda. Server yoki panel bilan bog'liq muammo bo'lsa, bizning [yordam xizmatimizga](/yordam/yordamga-murojaat/) murojaat qiling. Reseller Biznes va undan yuqori tariflarda yordam ustuvor beriladi.
 
